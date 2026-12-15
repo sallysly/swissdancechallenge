@@ -94,7 +94,9 @@ h1 .hero-place {
 @media(max-width:760px){.programme-list .programme-item{gap:12px;grid-template-columns:auto 1fr auto}.programme-list .programme-item .type{grid-column:2;grid-row:2}.programme-list .programme-item .row-arrow{grid-column:3;grid-row:1/3}}
 </style>
 <script src="site.js" defer></script>
-</head>
+<style>
+.signup-heading{font-size:clamp(20px,3vw,32px);margin:32px 0 20px}.sdc-signup{max-width:900px;padding:clamp(18px,4vw,40px);background:#fff;color:#151515;border:1px solid #ddd;margin-top:24px;text-align:left}.signup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.signup-grid label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700}.signup-grid input,.signup-grid select{box-sizing:border-box;width:100%;min-width:0;border:1px solid #aaa;border-radius:0;padding:13px;font:inherit;font-size:16px;background:#fff;color:#111}.signup-wide{grid-column:1/-1}.signup-check{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.6;margin-top:22px}.signup-check input{flex:none;width:19px;height:19px;accent-color:#bd1725}.signup-small{font-size:13px;margin:18px 0}.signup-submit{background:#b71928;color:#fff;border:0;padding:18px 24px;font:inherit;font-weight:800;cursor:pointer;width:100%}.signup-submit:disabled{opacity:.6;cursor:wait}#signup-status{font-weight:700;line-height:1.5;margin-top:16px}@media(max-width:640px){.signup-grid{grid-template-columns:1fr;gap:16px}}
+</style></head>
 <body>
 <a href="#programme" class="skip">Aller au programme</a>
 <header class="site-header">
@@ -190,7 +192,35 @@ h1 .hero-place {
 <div class="matran-image"><img src="matran-poster.jpg" alt="Un groupe de danseurs sur scène à Matran Centre" width="1280" height="720" loading="lazy"><span>RENDEZ-VOUS SUR LE DANCEFLOOR.</span></div>
 <div class="matran-copy"><p class="eyebrow">02 / LE RENDEZ-VOUS</p><h2>MATRAN<br>CENTRE<span>.</span></h2><p class="location-date">20 — 30 JANVIER 2027</p><p>Des shows, des battles adultes et Kidz, ainsi que les juges invités. Retrouvez le Swiss Dance Challenge à Matran Centre.</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Matran+Centre+Suisse" target="_blank" rel="noopener">Voir l’itinéraire <span aria-hidden="true">↗</span></a></div>
 </section>
-<section class="registration section" id="inscriptions" aria-labelledby="registration-title"><p class="eyebrow">03 / INSCRIPTIONS</p><h2 id="registration-title">PRÊT À ENTRER<br>DANS LE CERCLE ?</h2><div class="registration-bottom"><p>Ouverture des inscriptions<br><strong>FIN NOVEMBRE</strong></p><span class="registration-arrow" aria-hidden="true">↗</span></div><p class="registration-note">Les modalités d’inscription seront publiées ici à l’ouverture.</p></section>
+<section class="registration section" id="inscriptions" aria-labelledby="registration-title">
+<p class="eyebrow">03 / INSCRIPTIONS</p><h2 id="registration-title">PRÊT À ENTRER<br>DANS LE CERCLE ?</h2>
+<p class="registration-note">Swiss Dance Challenge · Matran Centre · 20–30 janvier 2027</p>
+<h3 class="signup-heading">INSCRIPTION 100 % GRATUITE</h3>
+<form id="sdc-signup" class="sdc-signup" action="https://formspree.io/f/xojnbbkr" method="POST">
+<div class="signup-grid">
+<label>Prénom *<input name="prenom" autocomplete="given-name" required maxlength="100"></label>
+<label>Nom *<input name="nom" autocomplete="family-name" required maxlength="100"></label>
+<label>Nom de danseur (blaze)<input name="blaze" maxlength="100"></label>
+<label>Date de naissance *<input type="date" name="date_naissance" required></label>
+<label>Ville *<input name="ville" autocomplete="address-level2" required></label>
+<label>Pays *<input name="pays" autocomplete="country-name" required></label>
+<label>Adresse e-mail *<input type="email" name="email" autocomplete="email" required></label>
+<label>Téléphone *<input type="tel" name="telephone" autocomplete="tel" required></label>
+<label>École / Crew<input name="ecole_crew"></label>
+<label>Catégorie *<select name="categorie" required><option value="">Choisir une catégorie</option><option>Battle adultes</option><option>Battle Kidz</option><option>Chorégraphie</option></select></label>
+<label class="signup-wide">Nom du groupe et nombre de danseurs (si inscription en chorégraphie)<input name="groupe_effectif"></label>
+</div>
+<label class="signup-check"><input type="checkbox" name="consentement" value="oui" required> J'accepte que l'association Esprit du Cercle utilise mes données pour gérer mon inscription et me contacter au sujet de l'événement. Les données sont transmises via Formspree.</label>
+<label class="signup-check"><input type="checkbox" name="autorisation_parentale" value="confirmee_ou_majeur" required> Je suis majeur(e) ou j'ai l'autorisation de mon représentant légal pour m'inscrire.</label>
+<input type="hidden" name="_subject" value="Nouvelle inscription – Swiss Dance Challenge Matran 2027">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+<p class="signup-small">* Champs obligatoires. Aucun paiement demandé.</p>
+<button type="submit" class="signup-submit">ENVOYER MON INSCRIPTION ↗</button>
+<p id="signup-status" role="status" aria-live="polite"></p>
+</form></section>
+<script>
+(function(){const f=document.getElementById('sdc-signup'),status=document.getElementById('signup-status'),btn=f.querySelector('button');f.querySelector('[name=date_naissance]').max=new Date().toISOString().slice(0,10);f.addEventListener('submit',async function(ev){ev.preventDefault();if(btn.disabled)return;btn.disabled=true;status.textContent='Envoi en cours…';try{const response=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('send');f.reset();status.textContent='Merci ! Ton inscription a bien été envoyée à l’organisation.';}catch(e){status.textContent='Impossible de confirmer l’envoi. Réessaie dans quelques instants ou contacte l’organisation.';}finally{btn.disabled=false;}});})();
+</script>
 </main>
 <footer><a href="#accueil" class="brand"><span class="cross" aria-hidden="true">✚</span><span>SWISS DANCE<br>CHALLENGE</span></a><p>Association Esprit du Cercle<br>Matran Centre · 2027</p><a href="#accueil">Retour en haut ↑</a></footer>
 </body>
